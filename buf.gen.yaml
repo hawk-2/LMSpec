@@ -1,0 +1,20 @@
+version: v2
+
+clean: true
+
+managed:
+  enabled: true
+  disable:
+    - module: buf.build/bufbuild/protovalidate
+
+plugins:
+  - remote: buf.build/bufbuild/es
+    out: bindings/typescript
+    opt:
+      - target=ts
+
+  - remote: buf.build/protocolbuffers/python
+    out: bindings/python
+
+  - remote: buf.build/grpc/python
+    out: bindings/python
