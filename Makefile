@@ -1,4 +1,4 @@
-.PHONY: check generate rust
+.PHONY: check generate rust test
 
 check:
 	buf format --diff --exit-code
@@ -9,6 +9,7 @@ generate:
 	buf generate
 
 rust: check
-	mkdir -p dist
-	buf build --as-file-descriptor-set -o dist/lmspec.binpb
-	cargo build
+	cargo build --locked
+
+test: check
+	cargo test --locked
