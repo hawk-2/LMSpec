@@ -21,6 +21,7 @@ import "lmspec/classroom/v1/submission.proto";
 import "lmspec/classroom/v1/topic.proto";
 import "lmspec/common/v1/identity.proto";
 import "lmspec/files/v1/file.proto";
+import "lmspec/tasks/v1/personal_task.proto";
 
 message Resource {
   lmspec.common.v1.ResourceRef ref = 1;
@@ -46,6 +47,7 @@ message Resource {
     lmspec.assessment.v1.Rubric rubric = 17;
 
     lmspec.files.v1.File file = 18;
+    lmspec.tasks.v1.PersonalTask personal_task = 19;
 
     google.protobuf.Any extension = 100;
   }

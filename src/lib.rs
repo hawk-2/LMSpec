@@ -41,6 +41,12 @@ pub mod lmspec {
         }
     }
 
+    pub mod tasks {
+        pub mod v1 {
+            tonic::include_proto!("lmspec.tasks.v1");
+        }
+    }
+
     pub mod workload {
         pub mod v1 {
             tonic::include_proto!("lmspec.workload.v1");
@@ -50,5 +56,4 @@ pub mod lmspec {
 
 pub use lmspec::*;
 
-pub const FILE_DESCRIPTOR_SET: &[u8] =
-    include_bytes!(concat!(env!("OUT_DIR"), "/lmspec.binpb"));
+pub const FILE_DESCRIPTOR_SET: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/lmspec.binpb"));

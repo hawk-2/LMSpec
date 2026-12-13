@@ -1,12 +1,6 @@
 use prost::Message;
 use prost_types::FileDescriptorSet;
-use std::{
-    env,
-    error::Error,
-    fs,
-    path::PathBuf,
-    process::Command,
-};
+use std::{env, error::Error, fs, path::PathBuf, process::Command};
 
 fn main() -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-changed=proto");
@@ -25,12 +19,20 @@ fn main() -> Result<(), Box<dyn Error>> {
         return Err("Buf schema compilation failed".into());
     }
 
-    let descriptors =
-        FileDescriptorSet::decode(fs::read(&descriptor_path)?.as_slice())?;
+    let descriptors = FileDescriptorSet::decode(fs::read(&descriptor_path)?.as_slice())?;
 
     tonic_prost_build::configure()
         .build_server(true)
         .build_client(true)
+        // Retain existing generated Rust enum variant types.
+        .type_attribute(
+            "lmspec.files.v1.DownloadFileResponse.payload",
+            "#[allow(clippy::large_enum_variant)]",
+        )
+        .type_attribute(
+            "lmspec.sync.v1.ResourceChange.change",
+            "#[allow(clippy::large_enum_variant)]",
+        )
         .compile_fds(descriptors)?;
 
     Ok(())
