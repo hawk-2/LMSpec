@@ -1,0 +1,57 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+
+# Generated language bindings
+/bindings/rust/
+/bindings/typescript/
+/bindings/python/
+/bindings/go/
+
+# Compiled Protobuf descriptors
+/dist/
+*.binpb
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# JavaScript / TypeScript
+node_modules/
+*.tsbuildinfo
+.npm/
+coverage/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor files
+.idea/
+.vscode/
+.nvim/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files and logs
+*.log
+*.tmp
+.cache/
+
+# Preserve build reproducibility
+!Cargo.lock
+!buf.lock
