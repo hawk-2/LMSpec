@@ -24,6 +24,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     tonic_prost_build::configure()
         .build_server(true)
         .build_client(true)
+        .skip_debug([".lmspec.common.v1.AuthorizationPackage"])
         // Retain existing generated Rust enum variant types.
         .type_attribute(
             "lmspec.files.v1.DownloadFileResponse.payload",

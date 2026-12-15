@@ -535,3 +535,5 @@ Developed by [Hawk²](https://github.com/hawk-2).
 
 **Different platforms. One specification.**
 
+
+[Per-request authorization and credential lifetimes](docs/authorization.md)
